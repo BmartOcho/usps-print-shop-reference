@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USPS Print Shop Reference — Effective July 12, 2026</title>
+<style>
+  :root{
+    --navy:#0b2545; --navy2:#13315c; --blue:#134074; --accent:#1b6ca8;
+    --sky:#e8f1f8; --ink:#1a2230; --muted:#5b6b7f; --line:#d7e0ea;
+    --bg:#f4f7fb; --card:#ffffff; --warn-bg:#fff4e0; --warn-bd:#e8a33d; --warn-ink:#6b4300;
+    --good:#1c7c4a; --pill:#eef4fa; --radius:12px; --shadow:0 1px 3px rgba(11,37,69,.08),0 6px 20px rgba(11,37,69,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Header */
+  header.site{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:22px 20px 18px;box-shadow:var(--shadow)}
+  header.site .wrap{max-width:1180px;margin:0 auto}
+  header.site h1{margin:0 0 4px;font-size:22px;letter-spacing:.2px}
+  header.site p{margin:0;color:#cfe0f0;font-size:13.5px}
+  .eff{display:inline-block;background:#ffd166;color:#4a3600;font-weight:700;border-radius:999px;padding:3px 12px;font-size:12.5px;margin-top:10px}
+
+  /* Sticky toolbar */
+  .toolbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);padding:10px 20px}
+  .toolbar .wrap{max-width:1180px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #search{flex:1;min-width:240px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;outline:none}
+  #search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,108,168,.15)}
+  #searchInfo{font-size:12.5px;color:var(--muted);min-width:90px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font-size:13px;cursor:pointer;color:var(--blue)}
+  .btn:hover{background:var(--sky)}
+
+  /* Section nav */
+  nav.jump{max-width:1180px;margin:16px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px}
+  nav.jump a{background:var(--pill);border:1px solid var(--line);color:var(--blue);border-radius:999px;
+    padding:7px 13px;font-size:13px;font-weight:600}
+  nav.jump a:hover{background:var(--accent);color:#fff;text-decoration:none}
+
+  main{max-width:1180px;margin:0 auto;padding:20px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 24px;margin:18px 0;scroll-margin-top:80px}
+  section.card > h2{margin:0 0 4px;font-size:19px;color:var(--navy);display:flex;align-items:center;gap:10px}
+  section.card > h2 .num{background:var(--navy);color:#fff;border-radius:8px;font-size:13px;padding:2px 9px;font-weight:700}
+  section.card > .lead{margin:2px 0 16px;color:var(--muted);font-size:13.5px}
+  h3.sub{margin:22px 0 8px;font-size:15.5px;color:var(--blue);border-left:3px solid var(--accent);padding-left:9px}
+  h4.sub2{margin:16px 0 6px;font-size:14px;color:var(--navy2);font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:13.7px}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--sky);color:var(--navy);font-weight:700;border-bottom:2px solid var(--line);position:relative}
+  tbody tr:nth-child(even){background:#fafcfe}
+  tbody tr:hover{background:var(--sky)}
+  td.rate{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue);white-space:nowrap}
+  td.rate2{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tblwrap{overflow-x:auto}
+  caption{caption-side:top;text-align:left;font-weight:700;color:var(--navy2);padding:6px 0;font-size:13.5px}
+
+  .note{background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:8px;padding:11px 14px;margin:12px 0;font-size:13.3px;color:#22384f}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-bd);border-left:4px solid var(--warn-bd);
+    border-radius:8px;padding:11px 14px;margin:12px 0;font-size:13.3px;color:var(--warn-ink)}
+  .flag{color:#a05a00;font-weight:700}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+  .tag.new{background:#dff3e6;color:var(--good)}
+  .tag.chg{background:#fde8cf;color:#8a4b00}
+  .tag.warn{background:#ffe0e0;color:#9a2020}
+  ul.tight{margin:6px 0;padding-left:20px}
+  ul.tight li{margin:4px 0;font-size:13.5px}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:2px 14px;font-size:13.5px;margin:6px 0}
+  .kv dt{font-weight:700;color:var(--navy2)}
+  .kv dd{margin:0}
+  .hidden{display:none !important}
+  .nohit{padding:14px;color:var(--muted);font-style:italic}
+  mark{background:#ffe89e;padding:0 1px;border-radius:3px}
+
+  footer{max-width:1180px;margin:10px auto 40px;padding:0 20px;color:var(--muted);font-size:12.5px}
+  .src{font-size:12.5px;color:var(--muted)}
+  .src a{word-break:break-word}
+
+  @media print{
+    .toolbar,nav.jump,.btn{display:none}
+    section.card{box-shadow:none;break-inside:avoid;border-color:#bbb}
+    body{background:#fff;font-size:11px}
+    header.site{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media(max-width:640px){.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1>USPS Reference Database — Commercial Print Shop</h1>
+    <p>Rates, mailpiece standards, presort &amp; automation rules, EDDM and nonprofit — combined into one searchable reference.</p>
+    <span class="eff">Rates effective July 12, 2026</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input id="search" type="search" placeholder="Search everything — e.g. &quot;certified&quot;, &quot;aspect ratio&quot;, &quot;5-digit&quot;, &quot;flat rate box&quot;, &quot;tabbing&quot;…" autocomplete="off">
+    <span id="searchInfo"></span>
+    <button class="btn" id="clearBtn" type="button">Clear</button>
+    <button class="btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+</div>
+
+<nav class="jump">
+  <a href="#first-class">First-Class Mail</a>
+  <a href="#marketing-mail">Marketing Mail</a>
+  <a href="#shipping">Priority / Express / Ground</a>
+  <a href="#services">Extra Services</a>
+  <a href="#standards">Mailpiece Standards</a>
+  <a href="#presort">Presort &amp; Automation</a>
+  <a href="#eddm">EDDM</a>
+  <a href="#nonprofit">Nonprofit</a>
+  <a href="#verify">Data Notes</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<main id="main">
+
+  <div class="note" style="margin:18px 0 0">
+    <strong>How to use:</strong> Type in the search bar to filter every table and rule on this page at once. All prices below are the
+    <strong>new USPS prices effective July&nbsp;12,&nbsp;2026</strong> (PRC-approved, Docket R2026-1 / Order 9584).
+    <strong>Note on shipping:</strong> Priority, Priority Express and Ground Advantage dollar figures are the rates set April&nbsp;26,&nbsp;2026 that remain
+    operative on July&nbsp;12 — the only July&nbsp;12 shipping change is the Ground Advantage <em>commercial</em> sub-1-lb tier consolidation (see that section).
+    Figures marked <span class="flag">⚠︎</span> should be confirmed against USPS Notice&nbsp;123 before quoting a customer (see <a href="#verify">Data Notes</a>).
+  </div>
+
+  <!-- ================= FIRST-CLASS ================= -->
+  <section class="card" id="first-class">
+    <h2><span class="num">1</span> First-Class Mail®</h2>
+    <p class="lead">Single-piece retail, commercial presort/automation, and international. First-Class letters over 3.5&nbsp;oz pay flat (large-envelope) prices; max weight for a letter/flat is 13&nbsp;oz.</p>
+
+    <h3 class="sub">Retail — Single Piece</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Item</th><th>Size / condition</th><th>Rate (7/12/26)</th></tr></thead>
+      <tbody>
+        <tr><td>Letter — metered</td><td>up to 1 oz</td><td class="rate">$0.78</td></tr>
+        <tr><td>Letter — stamp / Forever</td><td>up to 1 oz</td><td class="rate">$0.82</td></tr>
+        <tr><td>Letter — each additional ounce</td><td>per oz (no change)</td><td class="rate">$0.29</td></tr>
+        <tr><td>Postcard</td><td>max 4¼ H × 6 L</td><td class="rate">$0.65</td></tr>
+        <tr><td>Large Envelope (flat)</td><td>up to 1 oz</td><td class="rate">$1.69</td></tr>
+        <tr><td>Large Envelope (flat) — additional ounce</td><td>≈ $0.29 / oz</td><td class="rate">+$0.29</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4 class="sub2">Large Envelope (flat) — additional-ounce ladder</h4>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Weight</th><th>Rate</th><th>Weight</th><th>Rate</th></tr></thead>
+      <tbody>
+        <tr><td>1 oz</td><td class="rate2">$1.69</td><td>8 oz</td><td class="rate2">$3.72</td></tr>
+        <tr><td>2 oz</td><td class="rate2">$1.98</td><td>9 oz</td><td class="rate2">$4.02</td></tr>
+        <tr><td>3 oz</td><td class="rate2">$2.27</td><td>10 oz</td><td class="rate2">$4.32</td></tr>
+        <tr><td>4 oz</td><td class="rate2">$2.56</td><td>11 oz</td><td class="rate2">$4.62</td></tr>
+        <tr><td>5 oz</td><td class="rate2">$2.85</td><td>12 oz</td><td class="rate2">$4.93</td></tr>
+        <tr><td>6 oz</td><td class="rate2">$3.14</td><td>13 oz (max)</td><td class="rate2">$5.24</td></tr>
+        <tr><td>7 oz</td><td class="rate2">$3.43</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Commercial — Presort &amp; Automation <span class="tag chg">Structure change 7/12/26</span></h3>
+    <div class="warn">
+      <span class="flag">Structural change (7/12/26):</span> The <strong>AADC / ADC</strong> price categories are <strong>eliminated</strong> for First-Class, Marketing Mail and Periodicals — merged into the (lower) <strong>3-Digit</strong> prices. <strong>"Mixed AADC" is renamed "Mixed."</strong> Minimum to claim presort/automation First-Class prices: <strong>500 pieces</strong>. Requires an accurate Intelligent Mail barcode (IMb) matching the address.
+    </div>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Category</th><th>Presort level</th><th>Rate (7/12/26)</th></tr></thead>
+      <tbody>
+        <tr><td>Automation Letter (≤3.5 oz)</td><td>5-Digit</td><td class="rate">$0.621</td></tr>
+        <tr><td>Automation Letter (≤3.5 oz)</td><td>3-Digit</td><td class="rate">$0.672</td></tr>
+        <tr><td>Automation Letter (≤3.5 oz)</td><td>Mixed (was Mixed AADC)</td><td class="rate">$0.707</td></tr>
+        <tr><td>Presorted (non-automation) Letter</td><td>1 oz</td><td class="rate">$1.590</td></tr>
+        <tr><td>Automation Flat</td><td>5-Digit</td><td class="rate">$1.025</td></tr>
+        <tr><td>Automation Flat</td><td>3-Digit</td><td class="rate">$1.264</td></tr>
+        <tr><td>Automation Flat</td><td>Mixed</td><td class="rate">$1.585</td></tr>
+        <tr><td>Automation Postcard</td><td>5-Digit</td><td class="rate">$0.453</td></tr>
+        <tr><td>Automation Postcard</td><td>3-Digit</td><td class="rate">$0.478</td></tr>
+        <tr><td>Automation Postcard</td><td>Mixed</td><td class="rate">$0.495</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">International — First-Class Mail International</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Item</th><th>Destination</th><th>Rate (7/12/26)</th></tr></thead>
+      <tbody>
+        <tr><td>International Postcard</td><td>All countries</td><td class="rate">$1.75</td></tr>
+        <tr><td>International Letter (1 oz)</td><td>All countries</td><td class="rate">$1.75</td></tr>
+        <tr><td>International Letter (2 oz)</td><td>Canada</td><td class="rate">$2.35</td></tr>
+        <tr><td>International Letter (2 oz)</td><td>Mexico</td><td class="rate">$2.60</td></tr>
+        <tr><td>International Letter (2 oz)</td><td>Groups 3–9</td><td class="rate">$3.50</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src">Sources: USPS Notice 123 (July 2026) · <a href="https://about.usps.com/newsroom/national-releases/2026/0409-usps-recommends-new-prices-for-july.htm">USPS Newsroom 4/9/26</a> · <a href="https://postaladvocate.com/wp-content/uploads/2026/04/July-2026-USPS-Rate-Change-Comparison-Grid.pdf">Postal Advocate July 2026 grid</a></p>
+  </section>
+
+  <!-- ================= MARKETING MAIL ================= -->
+  <section class="card" id="marketing-mail">
+    <h2><span class="num">2</span> USPS Marketing Mail™ (Commercial Bulk)</h2>
+    <p class="lead">The workhorse class for direct mail. Minimum to enter at commercial prices: <strong>200 pieces OR 50 lb</strong>. Automation prices require an IMb and CASS-valid addresses. Same AADC→3-Digit consolidation and "Mixed" rename as First-Class applies here on 7/12/26.</p>
+
+    <h3 class="sub">Commercial — Letters (≤3.5 oz), per piece</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Presort level</th><th>Rate (7/12/26)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>5-Digit</td><td class="rate">$0.395</td><td>Deepest non-carrier-route tier</td></tr>
+        <tr><td>3-Digit</td><td class="rate">$0.435</td><td>Absorbs former AADC</td></tr>
+        <tr><td>Mixed (was Mixed AADC)</td><td class="rate">$0.467</td><td>Shallowest tier</td></tr>
+        <tr><td>Carrier Route — Saturation</td><td class="rate">$0.244 <span class="flag">⚠︎</span></td><td>Prior value; confirm 7/12 figure</td></tr>
+        <tr><td>Carrier Route — High Density Plus</td><td class="rate">$0.275 <span class="flag">⚠︎</span></td><td>Prior value; confirm 7/12 figure</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Commercial — Flats (&gt;4 oz), per piece + per pound</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Presort level</th><th>Per-piece (7/12/26)</th><th>Per-pound (7/12/26)</th></tr></thead>
+      <tbody>
+        <tr><td>5-Digit</td><td class="rate">$0.634</td><td class="rate2">$0.797</td></tr>
+        <tr><td>3-Digit</td><td class="rate">$0.872</td><td class="rate2">$0.797</td></tr>
+        <tr><td>Mixed</td><td class="rate">$1.111</td><td class="rate2">$0.797</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src" style="margin-top:2px">Flats ≤3.5 oz (7/12/26): Automation 5-Digit <strong>$0.783</strong>, 3-Digit <strong>$1.021</strong>, Mixed <strong>$1.260</strong>.</p>
+
+    <h3 class="sub">Marketing Mail Parcels — two 7/12/26 changes <span class="tag new">New</span></h3>
+    <div class="warn">
+      <span class="flag">$0.25 IMpb surcharge:</span> a $0.25 per-piece fee now applies to Marketing Mail parcels mailed <strong>without a valid Intelligent Mail package barcode (IMpb)</strong>. Ensure IMpb compliance to avoid it.
+    </div>
+    <div class="note">
+      <span class="flag">New "Heavy Printed Matter" category:</span> Marketing Mail parcels up to <strong>15 lb</strong> that primarily contain printed material (e.g., large catalogs — non-fulfillment only). Priced per-piece + per-pound (Carrier Route / Presorted / Nonpresorted, plus nonprofit variants); extra services limited to USPS Tracking (electronic) &amp; Certificate of Mailing; excluded from the $0.25 IMpb fee. <span class="flag">⚠︎ Exact rates: confirm in Notice 123.</span>
+    </div>
+    <p class="src">Sources: <a href="https://postaladvocate.com/wp-content/uploads/2026/04/July-2026-USPS-Rate-Change-Comparison-Grid.pdf">Postal Advocate July 2026 grid</a> · <a href="https://savepostage.com/usps-rate-increase.html">savepostage.com</a> · USPS Notice 123 / Federal Register 2026-11003. Nonprofit Marketing Mail rates are in <a href="#nonprofit">Section&nbsp;8</a>.</p>
+  </section>
+
+  <!-- ================= SHIPPING ================= -->
+  <section class="card" id="shipping">
+    <h2><span class="num">3</span> Priority Mail® · Priority Mail Express® · Ground Advantage®</h2>
+    <p class="lead">Dollar figures are the rates set April 26, 2026, which remain operative on July 12, 2026. Commercial prices require a business account / approved vendor.</p>
+
+    <h3 class="sub">Priority Mail — Flat Rate</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Product</th><th>Retail</th><th>Commercial</th></tr></thead>
+      <tbody>
+        <tr><td>Flat Rate Envelope</td><td class="rate2">$12.90</td><td class="rate">$11.12</td></tr>
+        <tr><td>Legal Flat Rate Envelope</td><td class="rate2">$13.25</td><td class="rate">$11.66</td></tr>
+        <tr><td>Padded Flat Rate Envelope</td><td class="rate2">$14.00</td><td class="rate">$11.99</td></tr>
+        <tr><td>Small Flat Rate Box</td><td class="rate2">$13.65</td><td class="rate">$12.10</td></tr>
+        <tr><td>Medium Flat Rate Box</td><td class="rate2">$24.80</td><td class="rate">$21.17</td></tr>
+        <tr><td>Large Flat Rate Box</td><td class="rate2">$34.00</td><td class="rate">$31.00</td></tr>
+        <tr><td>APO/FPO/DPO Large FR Box</td><td class="rate2">$32.55</td><td class="rate">$29.59</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Priority Mail — Zone / weight examples</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Weight / Zone</th><th>Retail</th><th>Commercial</th></tr></thead>
+      <tbody>
+        <tr><td>1 lb — Zone 1</td><td class="rate2">$11.00</td><td class="rate">$9.04</td></tr>
+        <tr><td>1 lb — Zone 4</td><td class="rate2">$11.90</td><td class="rate">$10.40</td></tr>
+        <tr><td>5 lb — Zone 1</td><td class="rate2">$14.30</td><td class="rate">$11.39</td></tr>
+        <tr><td>5 lb — Zone 4</td><td class="rate2">$17.50</td><td class="rate">$15.72</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Priority Mail Express — Flat Rate</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Product</th><th>Retail</th><th>Commercial</th></tr></thead>
+      <tbody>
+        <tr><td>Flat Rate Envelope</td><td class="rate2">$35.90</td><td class="rate">$31.11</td></tr>
+        <tr><td>Legal Flat Rate Envelope</td><td class="rate2">$36.20</td><td class="rate">$31.43</td></tr>
+        <tr><td>Padded Flat Rate Envelope</td><td class="rate2">$36.90</td><td class="rate">$31.70</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Ground Advantage <span class="tag chg">Commercial structure change 7/12/26</span></h3>
+    <div class="warn">
+      <span class="flag">7/12/26 change:</span> For <strong>Ground Advantage Commercial</strong>, USPS eliminates ounce-based tiers under 1 lb — <strong>every piece under 1 lb bills at the 15.999 oz rate</strong>. <strong>Retail keeps</strong> its ounce tiers.
+    </div>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Weight / Zone</th><th>Retail</th><th>Commercial (7/12/26)</th></tr></thead>
+      <tbody>
+        <tr><td>1–8 oz — Zone 1</td><td class="rate2">$7.90</td><td class="rate">$6.93</td></tr>
+        <tr><td>9–15.99 oz — Zone 1</td><td class="rate2">$9.55</td><td class="rate">$6.93</td></tr>
+        <tr><td>&lt;1 lb — Zone 4</td><td class="rate2">—</td><td class="rate">$7.46</td></tr>
+        <tr><td>1 lb — Zone 1</td><td class="rate2">$9.55</td><td class="rate">$7.61</td></tr>
+        <tr><td>5 lb — Zone 1</td><td class="rate2">$12.95</td><td class="rate">$9.70</td></tr>
+        <tr><td>5 lb — Zone 4</td><td class="rate2">$15.80</td><td class="rate">$11.02</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src">Sources: USPS Notice 123 (Transportation-Related, eff. 4/26/26) · <a href="https://www.pitneybowes.com/us/postal-information/usps-rate-change-overview.html">Pitney Bowes</a> · <a href="https://savepostage.com/usps-rate-increase.html">savepostage.com</a></p>
+  </section>
+
+  <!-- ================= EXTRA SERVICES ================= -->
+  <section class="card" id="services">
+    <h2><span class="num">4</span> Extra &amp; Special Services</h2>
+    <p class="lead">Add-on fees, effective July 12, 2026. Add-ons stack on top of base postage.</p>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Service</th><th>Rate (7/12/26)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Certified Mail™ (base fee)</td><td class="rate">$5.55</td><td>+ postage; + any add-ons below</td></tr>
+        <tr><td>Certified Mail + Restricted Delivery</td><td class="rate">$14.35</td><td>= $5.55 base + $8.80 RD add-on</td></tr>
+        <tr><td>Restricted Delivery (add-on, standalone)</td><td class="rate">$8.80</td><td></td></tr>
+        <tr><td>Certified Mail + Adult Signature Required</td><td class="rate">≈ $13.95 <span class="flag">⚠︎</span></td><td>Cheat-sheet lists $14.35 — likely an error; Adult Sig ≠ Restricted Delivery. Confirm.</td></tr>
+        <tr><td>Registered Mail™ (starting, no insurance)</td><td class="rate">$20.90</td><td></td></tr>
+        <tr><td>Return Receipt — hardcopy (green card, PS 3811)</td><td class="rate">$4.65</td><td></td></tr>
+        <tr><td>Return Receipt — electronic</td><td class="rate">$2.91</td><td></td></tr>
+        <tr><td>Certificate of Mailing — individual (PS 3817)</td><td class="rate">$2.45</td><td></td></tr>
+        <tr><td>Certificate of Mailing — firm sheet, per piece (PS 3665)</td><td class="rate">$0.75</td><td></td></tr>
+        <tr><td>Signature Confirmation™ — retail</td><td class="rate">$5.15</td><td></td></tr>
+        <tr><td>Signature Confirmation™ — electronic</td><td class="rate">$4.15</td><td></td></tr>
+        <tr><td>Adult Signature Required</td><td class="rate">≈ $8.40 <span class="flag">⚠︎</span></td><td>Confirm 7/12 value in Notice 123</td></tr>
+        <tr><td>USPS Tracking — Marketing Mail parcels</td><td class="rate">$0.36</td><td></td></tr>
+        <tr><td>Insurance — $100 declared value</td><td class="rate">$3.50</td><td>Tiered; $500 = $7.55; +$1.50 per add'l $100 over $600</td></tr>
+        <tr><td>Media Mail — 1 lb single-piece (retail)</td><td class="rate">$4.39</td><td>Media Mail is <em>decreasing</em> ~1.8% on 7/12/26</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h4 class="sub2">Business / permit fees (7/12/26)</h4>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Fee</th><th>Rate (7/12/26)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Annual Permit / BRM Permit Fee</td><td class="rate">$390.00 <span class="flag">⚠︎</span></td><td>Sources vary; confirm in Notice 123</td></tr>
+        <tr><td>BRM Account Maintenance (annual)</td><td class="rate">$1,130.00 <span class="flag">⚠︎</span></td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src">Sources: <a href="https://postaladvocate.com/wp-content/uploads/2026/04/July-2026-USPS-Rate-Change-Comparison-Grid.pdf">Postal Advocate grid</a> · <a href="https://www.certifiedmaillabels.com/usps-postal-rates">certifiedmaillabels.com</a> · <a href="https://theletterpilot.com/guides/usps-signature-required">theletterpilot.com</a> · USPS Notice 123 extra-services file</p>
+  </section>
+
+  <!-- ================= PHYSICAL STANDARDS ================= -->
+  <section class="card" id="standards">
+    <h2><span class="num">5</span> Mailpiece Physical Standards</h2>
+    <p class="lead">Design specs for cards, letters, flats, parcels and self-mailers. <strong>A piece must satisfy EVERY limit for its shape</strong> — length AND height AND thickness AND weight. Failing any one bumps it to the next category / higher price. Length = the side parallel to the address; height = perpendicular.</p>
+
+    <h3 class="sub">Cards / Postcards (to mail at card price)</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Minimum</th><th>Maximum</th></tr></thead>
+      <tbody>
+        <tr><td>Height</td><td>3½ in</td><td>4¼ in</td></tr>
+        <tr><td>Length</td><td>5 in</td><td>6 in</td></tr>
+        <tr><td>Thickness</td><td>0.007 in</td><td>0.016 in</td></tr>
+        <tr><td>Weight</td><td>—</td><td>3.5 oz (over → flat prices)</td></tr>
+        <tr><td>Aspect ratio (L ÷ H)</td><td>1.3</td><td>2.5</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="tight">
+      <li>Must be rectangular, cardstock, four square corners (finished/rounded corners allowed, radius ≤ ⅛ in), uniform thickness, unfolded/uncreased.</li>
+      <li>Commercial/automation postcard stock: minimum <strong>75-lb book</strong> basis weight (no piece under 71.25 lb).</li>
+      <li><span class="flag">Two card maximums exist:</span> retail single/double postcard tops out at <strong>4¼ × 6 in</strong>; commercial First-Class <em>card price</em> allows up to <strong>6 × 9 in</strong>. Safe universal card size that qualifies everywhere: within 3½×5 to 4¼×6 in, 0.007–0.016 in thick.</li>
+    </ul>
+
+    <h3 class="sub">Letters</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Minimum</th><th>Maximum</th></tr></thead>
+      <tbody>
+        <tr><td>Height</td><td>3½ in</td><td>6⅛ in</td></tr>
+        <tr><td>Length</td><td>5 in</td><td>11½ in</td></tr>
+        <tr><td>Thickness</td><td>0.007 in *</td><td>¼ in (0.25 in)</td></tr>
+        <tr><td>Weight (to pay letter price)</td><td>—</td><td>3.5 oz (over → flat prices)</td></tr>
+        <tr><td>Aspect ratio (L ÷ H)</td><td>1.3</td><td>2.5</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="tight">
+      <li>* If the piece is more than 6 in long OR more than 4¼ in high, minimum thickness rises to <strong>0.009 in</strong> — thinner pieces at that size are nonmachinable.</li>
+      <li>Must be rectangular, uniform thickness, and <strong>flexible</strong> (bend under 40-lb belt tension around an 11-in-dia. turn). Envelope stock ≥ 50-lb book for four-side-sealed pieces.</li>
+      <li>Max weight for any First-Class letter or flat overall: <strong>13 oz</strong> (at 13 oz+ → package service).</li>
+    </ul>
+
+    <h3 class="sub">Nonmachinable Letters — surcharge triggers</h3>
+    <div class="note">A First-Class letter incurs the <strong>nonmachinable surcharge</strong> if it has <strong>any one</strong> of the characteristics below. Surcharge amount (7/12/26): <strong>≈ $0.49 <span class="flag">⚠︎</span></strong> (2025 was $0.44 — confirm in Notice 123).</div>
+    <ul class="tight">
+      <li>Aspect ratio &lt; 1.3 or &gt; 2.5 (a <strong>square envelope = ratio 1.0</strong>, so squares are always nonmachinable).</li>
+      <li>Non-paper exterior / polybagged / polywrapped (paper windows &amp; allowed attachments are OK).</li>
+      <li>Has clasps, strings, buttons or similar closures.</li>
+      <li>Contains pens, keys, coins, or items causing uneven thickness.</li>
+      <li>Too rigid (won't bend under the 40-lb / 11-in belt test).</li>
+      <li>Less than 0.009 in thick when &gt; 6 in long OR &gt; 4¼ in high.</li>
+      <li>Delivery address parallel to the <strong>shorter</strong> dimension.</li>
+      <li>Self-mailer or booklet not prepared per DMM 201 §3.14 / §3.16.</li>
+      <li>Letter-size piece weighing more than 3.5 oz (charged flat prices).</li>
+    </ul>
+
+    <h3 class="sub">Flats / Large Envelopes</h3>
+    <p style="font-size:13.5px;margin:4px 0 8px">A flat exceeds at least one letter maximum (&gt; 11½ in long, OR &gt; 6⅛ in high, OR &gt; ¼ in thick) but stays within the flat maximums below.</p>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Minimum</th><th>Maximum</th></tr></thead>
+      <tbody>
+        <tr><td>Length</td><td>≥ 5 in (must exceed a letter max)</td><td>15 in</td></tr>
+        <tr><td>Height</td><td>≥ 3½ in (must exceed a letter max)</td><td>12 in</td></tr>
+        <tr><td>Thickness</td><td>0.007 in</td><td>¾ in (0.75 in)</td></tr>
+        <tr><td>Weight (First-Class flat)</td><td>—</td><td>13 oz</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="tight">
+      <li>Must be flexible, rectangular, and uniformly thick (bumps must not cause &gt; ¼-in thickness variance). Polywrapped flats may reach 15¾ × 12½ in incl. selvage.</li>
+      <li><strong>Deflection test:</strong> extend halfway off a table, press 1 in from the outer edge — must bend ≥ 1 in without damage. Rigid inserts ≥10 in long must bend ≥ 2 in on both ends.</li>
+      <li><span class="flag">Drops to PARCEL pricing if:</span> it exceeds any flat max dimension, is rigid or non-rectangular, or is not uniformly thick.</li>
+    </ul>
+
+    <h3 class="sub">Parcels</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Limit</th></tr></thead>
+      <tbody>
+        <tr><td>Minimum size</td><td>Large enough to bear address, postage, barcode &amp; endorsements on one plane</td></tr>
+        <tr><td>Maximum — Ground Advantage Retail</td><td>130 in length + girth combined</td></tr>
+        <tr><td>Maximum — all other classes</td><td>108 in length + girth combined</td></tr>
+        <tr><td>Max weight — general / Ground Advantage / Priority / Express / Media</td><td>70 lb</td></tr>
+        <tr><td>First-Class Package (Ground Advantage under 1 lb)</td><td>15.999 oz (at 16 oz → standard Ground Advantage)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="sub">Folded Self-Mailers (DMM 201 §3.14)</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Height</td><td>min 3½ in / max 6 in</td></tr>
+        <tr><td>Length</td><td>min 5 in / max 10½ in</td></tr>
+        <tr><td>Thickness</td><td>min 0.007 in (0.009 if H&gt;4¼ or L&gt;6) / max ¼ in</td></tr>
+        <tr><td>Weight</td><td>max 3 oz</td></tr>
+        <tr><td>Aspect ratio</td><td>1.3 – 2.5</td></tr>
+        <tr><td>Panels</td><td>max 12</td></tr>
+        <tr><td>Final fold</td><td>on the BOTTOM edge (oblong: on the leading/right edge)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h4 class="sub2">Paper weight + sealing by design</h4>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Design / weight</th><th>Paper (book grade)</th><th>Sealing</th></tr></thead>
+      <tbody>
+        <tr><td>Bi/tri/multi-fold — up to 1 oz</td><td>70 lb</td><td>glue line, 3 glue spots, or 2 × 1-in tabs</td></tr>
+        <tr><td>Bi/tri/multi-fold — over 1 oz</td><td>80 lb</td><td>glue line, 4 glue spots, or 2 × 1½-in tabs</td></tr>
+        <tr><td>Quarter-fold — up to 1 oz</td><td>70 lb</td><td>2 × 1-in tabs</td></tr>
+        <tr><td>Quarter-fold — over 1 oz</td><td>80 lb</td><td>2 × 1½-in tabs</td></tr>
+        <tr><td>Die-cut / perforated panes — ≤1 oz</td><td>100 lb</td><td>glue or 2 × 1½-in tabs</td></tr>
+        <tr><td>Loose enclosures/attachments — ≤1 oz</td><td>80 lb</td><td>glue or 2 × 1½-in tabs</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="tight">
+      <li><strong>Tab placement (bi/tri-fold):</strong> two nonperforated tabs on the top (open) edge — one within 1 in of the leading edge, one within 1 in of the trailing edge.</li>
+      <li><strong>Oblong:</strong> one tab centered top + one centered on the trailing edge; <strong>never tab the bottom of an oblong.</strong></li>
+      <li>Tabs must be nonperforated; ~¼-in placement variance; tight to the edge. No vinyl/cellophane in the barcode clear zone.</li>
+    </ul>
+
+    <h3 class="sub">Booklets (DMM 201 §3.16)</h3>
+    <ul class="tight">
+      <li>Must have a bound edge/spine (saddle-stitched ≥2 staples, perfect-bound, or pressed-glued). Height 3½–6 in, length 5–10½ in, thickness 0.009–0.25 in, <strong>max 3 oz</strong>, aspect ratio 1.3–2.5.</li>
+      <li>Cover stock min 60-lb (70–80 lb for wallet/oblong/simple-spine). Simple spine forms the <strong>bottom</strong> edge; oblong spine on the leading edge.</li>
+      <li>Seal with 1½-in nonperforated tabs (placement varies by design — verify in QSG 201b or with a Mailpiece Design Analyst).</li>
+    </ul>
+    <p class="src">Sources: <a href="https://pe.usps.com/text/dmm300/101.htm">DMM 101 (Retail)</a> · <a href="https://pe.usps.com/text/dmm300/201.htm">DMM 201 (Commercial)</a> · <a href="https://pe.usps.com/text/qsg300/q201.htm">QSG 201</a> · <a href="https://pe.usps.com/text/qsg300/q201b.htm">QSG 201b (tabs)</a></p>
+  </section>
+
+  <!-- ================= PRESORT & AUTOMATION ================= -->
+  <section class="card" id="presort">
+    <h2><span class="num">6</span> Presort, Automation &amp; Mail Prep</h2>
+    <p class="lead">Deeper sortation (closer to the carrier) = lower postage. Automation prices require an IMb + CASS-valid addresses + Move Update compliance.</p>
+
+    <h3 class="sub">Presort levels (letters)</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Level</th><th>Meaning</th><th>Applies to</th></tr></thead>
+      <tbody>
+        <tr><td>Mixed (was Mixed AADC)</td><td>Catch-all tray for pieces going to many areas</td><td>FCM &amp; Marketing Mail</td></tr>
+        <tr><td>AADC → 3-Digit</td><td>AADC eliminated 7/12/26, merged into 3-Digit</td><td>FCM &amp; Marketing Mail</td></tr>
+        <tr><td>5-Digit</td><td>All pieces in tray share one 5-digit ZIP</td><td>FCM &amp; Marketing Mail</td></tr>
+        <tr><td>Carrier Route — Basic</td><td>Sorted to route; low coverage (bundle ≥10)</td><td>Marketing Mail</td></tr>
+        <tr><td>Carrier Route — High Density</td><td>≥ 125 pieces per carrier route</td><td>Marketing Mail</td></tr>
+        <tr><td>Carrier Route — High Density Plus</td><td>≥ 300 pieces per carrier route</td><td>Marketing Mail</td></tr>
+        <tr><td>Carrier Route — Saturation</td><td>≥ 90% of residential OR ≥ 75% of all deliveries on the route</td><td>Marketing Mail (EDDM class)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h4 class="sub2">Minimum volumes</h4>
+    <dl class="kv">
+      <dt>First-Class Mail</dt><dd>500+ pieces to claim presort/automation prices (cards &amp; letters counted separately)</dd>
+      <dt>USPS Marketing Mail</dt><dd>200+ pieces OR 50+ lb</dd>
+      <dt>Letter tray "makes rate"</dt><dd>150+ pieces per tray (5-Digit / 3-Digit); fewer roll up to the next tray</dd>
+      <dt>Bundles</dt><dd>10+ pieces (flats 5-Digit bundle: 15+)</dd>
+    </dl>
+
+    <h3 class="sub">Automation &amp; barcodes</h3>
+    <ul class="tight">
+      <li><strong>IMb (Intelligent Mail barcode)</strong> — the 65-bar barcode encoding Barcode ID, Service Type ID, Mailer ID, serial number and 11-digit routing code. <strong>Required for automation letter/flat prices</strong>; also enables tracking / Informed Delivery.</li>
+      <li><strong>IMpb (Intelligent Mail package barcode)</strong> — required on parcels. <span class="flag">$0.25 fee on Marketing Mail parcels without a valid IMpb (7/12/26).</span></li>
+      <li><strong>Full-Service vs Basic:</strong> Full-Service requires unique IMb on pieces + barcoded trays/containers + electronic docs (eDoc) via PostalOne!. Rewards: free ACS address corrections, Informed Visibility, and <strong>annual permit-fee waiver eligibility</strong>.</li>
+      <li><strong>Barcode clear zone (letters):</strong> ~4¾ in from the right edge, ~3/16–5/8 in from the bottom — keep clear; no vinyl/cellophane there. <span class="flag">⚠︎ confirm exact tolerances in DMM 202.</span></li>
+    </ul>
+
+    <h3 class="sub">Permits &amp; postage payment (indicia)</h3>
+    <ul class="tight">
+      <li><strong>Permit Imprint</strong> — postage info printed in the upper-right block (e.g., "PRSRT STD / U.S. POSTAGE PAID / PERMIT NO. XXXX"); postage paid from an advance-deposit/trust account via PostalOne! or EPS. Apply on <strong>PS Form 3615</strong>.</li>
+      <li>Alternatives: precanceled stamps, metered postage.</li>
+      <li>Fees: one-time application fee + an <strong>annual mailing fee per class, per Post Office</strong>. <span class="flag">⚠︎ 2026 dollar amounts vary by source ($275+$275 vs $370) — confirm in Notice 123.</span></li>
+      <li><strong>Full-Service fee waiver:</strong> annual mailing fee can be waived for Full-Service FCM / Marketing Mail (letters &amp; flats) mailings with ≥90% qualifying pieces.</li>
+    </ul>
+
+    <h3 class="sub">Destination-entry (drop-ship) discounts</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Discount</th><th>Facility</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>DNDC</td><td>Network Distribution Center</td><td>Shallowest — regional hub</td></tr>
+        <tr><td>DSCF</td><td>Sectional Center Facility</td><td>Deeper — serves a group of 3-digit ZIPs</td></tr>
+        <tr><td>DDU</td><td>Destination Delivery Unit</td><td>Deepest — the local PO that delivers</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:13.5px;margin:4px 0">Truck presorted mail closer to its destination → deeper discount. Uses FAST appointments / eInduction. Print shops with trucking (or a consolidator) capture the savings.</p>
+
+    <h3 class="sub">Move Update &amp; address quality</h3>
+    <ul class="tight">
+      <li><strong>Move Update</strong> — commercial FCM &amp; Marketing Mail lists must be updated against USPS change-of-address data <strong>within 95 days</strong> of mailing (via NCOALink, ACS, or ancillary endorsements). Non-compliance → per-piece assessment.</li>
+      <li><strong>CASS</strong> — standardizes addresses, validates ZIP+4, appends the delivery-point code needed for the IMb &amp; automation prices.</li>
+      <li><strong>NCOALink</strong> (movers, ~48 mo) · <strong>DPV</strong> (confirms a real deliverable point) · <strong>LACSLink</strong> (rural-route → city-style) · <strong>SuiteLink</strong> (appends suite/unit).</li>
+      <li>Address-quality failures cost automation prices and show on the Mailer Scorecard.</li>
+    </ul>
+
+    <h3 class="sub">Mail-prep mechanics &amp; forms</h3>
+    <ul class="tight">
+      <li>Tabbing/wafer seals: nonperforated tabs; up to 1 oz = 2 × 1-in tabs, over 1 oz = 2 × 1½-in tabs (see <a href="#standards">Section 5</a> for the full self-mailer matrix).</li>
+      <li>Containers: letters stand on-edge in trays → sleeve + straps → barcoded tray label; bundles → sacks; trays/sacks → pallets with barcoded placards.</li>
+      <li>Postage statements: <strong>PS 3600-series</strong> (First-Class), <strong>PS 3602-R / 3602-EZ / 3602-N</strong> (Marketing Mail / nonprofit) — filed electronically via PostalOne! (required as eDoc for Full-Service).</li>
+    </ul>
+    <p class="src">Sources: <a href="https://pe.usps.com/text/dmm300/233.htm">DMM 233</a> · <a href="https://pe.usps.com/text/dmm300/243.htm">DMM 243</a> · <a href="https://pe.usps.com/text/dmm300/602.htm">DMM 602</a> · <a href="https://postalpro.usps.com/mailing/intelligent-mail-barcode">IMb (PostalPro)</a> · <a href="https://pe.usps.com/businessmail101?ViewName=DestinationEntry">Business Mail 101</a></p>
+  </section>
+
+  <!-- ================= EDDM ================= -->
+  <section class="card" id="eddm">
+    <h2><span class="num">7</span> Every Door Direct Mail (EDDM®)</h2>
+    <p class="lead">Mail to every address on selected carrier routes — no address list, no names. Pieces are Marketing Mail <strong>flats</strong> addressed to "Postal Customer," riding the Carrier Route Saturation price.</p>
+
+    <h3 class="sub">Retail vs BMEU (Commercial)</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Feature</th><th>EDDM Retail</th><th>EDDM BMEU (Commercial)</th></tr></thead>
+      <tbody>
+        <tr><td>Best for</td><td>Small/local business</td><td>High-volume, multi-ZIP</td></tr>
+        <tr><td>Permit</td><td>None needed</td><td>Bulk permit required</td></tr>
+        <tr><td>Volume cap</td><td>5,000 pieces/day per 5-digit ZIP</td><td>No limit</td></tr>
+        <tr><td>Per-piece rate (7/12/26)</td><td class="rate">$0.260</td><td class="rate">≈ $0.258–$0.259 (DDU) <span class="flag">⚠︎</span></td></tr>
+        <tr><td>Drop-off</td><td>Local Post Office</td><td>BMEU / processing center</td></tr>
+        <tr><td>Nonprofit prices</td><td>Not eligible</td><td>Eligible if authorized</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note">The often-cited "EDDM BMEU $0.254" has no official line item — the official commercial Saturation Flat DDU rate is <strong>$0.258–$0.259</strong>. Use those as the authoritative basis.</div>
+
+    <h3 class="sub">Piece requirements (must be a FLAT)</h3>
+    <dl class="kv">
+      <dt>Qualify as flat</dt><dd>Exceed one of: length &gt; 10½ in, height &gt; 6⅛ in, or thickness &gt; ¼ in</dd>
+      <dt>Max dimensions</dt><dd>15 in long × 12 in high × ¾ in thick</dd>
+      <dt>Max weight</dt><dd>3.3 oz</dd>
+      <dt>Indicia</dt><dd>"EDDM Retail" endorsement, above &amp; right of the address block; &gt; ½ × ½ in; all caps ≥ 4-pt</dd>
+      <dt>Address</dt><dd>"Postal Customer" / "Local Postal Customer" / ECRWSS — no names or street addresses</dd>
+    </dl>
+
+    <h3 class="sub">Volume &amp; process (Retail)</h3>
+    <ul class="tight">
+      <li>Minimum 200 pieces/mailing (or 50 lb); max <strong>5,000 pieces per 5-digit ZIP per day</strong>; no annual cap.</li>
+      <li>Bundles of 50–100 pieces with an EDDM facing slip (piece count written on it); form <strong>PS 3587</strong>.</li>
+      <li>Select routes in the EDDM Online Tool (eddm.usps.com) by ZIP; it shows residential &amp; total delivery counts + demographic filters. May target residential-only.</li>
+    </ul>
+    <p class="src">Sources: <a href="https://www.usps.com/business/every-door-direct-mail.htm">USPS EDDM</a> · <a href="https://pe.usps.com/text/dmm300/143.htm">DMM 143</a> · <a href="https://pe.usps.com/text/dmm300/145.htm">DMM 145</a> · <a href="https://about.usps.com/forms/ps3587.pdf">PS Form 3587</a></p>
+  </section>
+
+  <!-- ================= NONPROFIT ================= -->
+  <section class="card" id="nonprofit">
+    <h2><span class="num">8</span> Nonprofit USPS Marketing Mail</h2>
+    <p class="lead">A parallel Marketing Mail subclass at roughly half the commercial rate. Requires USPS authorization (separate from IRS status).</p>
+
+    <h3 class="sub">Eligibility — 8 qualifying categories</h3>
+    <p style="font-size:13.5px;margin:2px 0 6px">Must be not-for-profit AND organized <em>and</em> operated primarily for one of: <strong>Religious, Educational, Scientific, Philanthropic/Charitable, Agricultural, Labor, Veterans', Fraternal</strong> (plus qualified political committees &amp; voter-registration officials).</p>
+    <div class="warn"><span class="flag">IRS 501(c) status is evidence, not automatic qualification.</span> Not eligible even if nonprofit: service clubs (Rotary, Lions, Kiwanis, Optimist), chambers of commerce, business leagues, civic associations, social/hobby clubs, individuals, most political orgs.</div>
+
+    <h3 class="sub">Authorization — PS Form 3624</h3>
+    <ul class="tight">
+      <li>File <strong>PS Form 3624</strong> at the Post Office where you'll mail (approval is then nationwide); <strong>no application fee</strong> (bulk permit/presort fees still apply). Signed by an officer, not the printer/mailing agent. Typical turnaround 30–60 days.</li>
+      <li>Documentation: IRS exemption letter (or CPA financials); organizing documents (articles/charter); proof of operation over the past 6–12 months.</li>
+      <li>Mail content: only the org's own matter; each piece identifies the nonprofit. Prohibited at nonprofit prices: credit/charge cards, most insurance, travel, and products/services not substantially related to the exempt purpose. Low-cost premium ≤ $13.90 (2026).</li>
+    </ul>
+
+    <h3 class="sub">Nonprofit rates — Letters (≤3.5 oz), per piece (7/12/26)</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Presort tier</th><th>Nonprofit</th><th>Commercial</th><th>Nonprofit saves</th></tr></thead>
+      <tbody>
+        <tr><td>5-Digit</td><td class="rate">$0.185</td><td class="rate2">$0.395</td><td>~53%</td></tr>
+        <tr><td>3-Digit / AADC</td><td class="rate">$0.225</td><td class="rate2">$0.435</td><td>~48%</td></tr>
+        <tr><td>Mixed</td><td class="rate">$0.257</td><td class="rate2">$0.467</td><td>~45%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:13.5px;margin:4px 0">Nonprofit saturation <strong>flats</strong> run ≈ $0.18–$0.22/piece depending on entry point <span class="flag">⚠︎ (exact 7/12 flat figures: confirm in Notice 123)</span>. Overall nonprofit runs ~45–53% below commercial Marketing Mail.</p>
+    <p class="src">Sources: <a href="https://pe.usps.com/text/dmm300/703.htm">DMM 703</a> · <a href="https://about.usps.com/forms/ps3624.pdf">PS Form 3624</a> · <a href="https://pe.usps.com/text/pub417/welcome.htm">Publication 417</a> · USPS Notice 123 (July 2026)</p>
+  </section>
+
+  <!-- ================= DATA NOTES ================= -->
+  <section class="card" id="verify">
+    <h2><span class="num">9</span> Data Notes &amp; Verification Flags</h2>
+    <p class="lead">Confirmed vs. items to double-check against USPS Notice 123 before quoting a customer.</p>
+
+    <h3 class="sub">Confirmed against your uploaded FP-USA cheat sheet</h3>
+    <ul class="tight">
+      <li>✔ First-Class: metered 1 oz $0.78, stamp $0.82, add'l oz $0.29, postcard $0.65, large env 1 oz $1.69 — all match.</li>
+      <li>✔ International postcard $1.75, letter 1 oz $1.75 — match.</li>
+      <li>✔ Certified $5.55; Certified + Restricted Delivery $14.35; Return Receipt $4.65 / electronic $2.91; Registered $20.90 — match.</li>
+      <li>✔ All Priority, Priority Express and Ground Advantage figures (retail + commercial) — match.</li>
+      <li>✔ Ground Advantage commercial $6.93 for both sub-1-lb tiers — correct (July 12 consolidation to the 15.999 oz rate).</li>
+    </ul>
+
+    <h3 class="sub">Flagged ⚠︎ — confirm before quoting</h3>
+    <ul class="tight">
+      <li><strong>Cheat-sheet likely error:</strong> it lists "Certified + Restricted Delivery $14.35" AND "Certified + Adult Signature Required $14.35" as the same number. Only <strong>Certified + Restricted Delivery = $14.35</strong> is correct. Adult Signature Required is a separate ~$8.40 add-on, so Certified + Adult Sig ≈ $13.95, not $14.35.</li>
+      <li><strong>Nonmachinable letter surcharge:</strong> shown as ≈ $0.49 (2025 was $0.44) — confirm exact 7/12 figure.</li>
+      <li><strong>Marketing Mail Carrier Route per-piece rates</strong> (Saturation/HD Plus): prior-year values shown; confirm 7/12 figures.</li>
+      <li><strong>Heavy Printed Matter</strong> exact rates: not yet published to the cent — confirm in Notice 123.</li>
+      <li><strong>Permit / BRM fees:</strong> sources disagree — confirm in the Business Mailing Fees table.</li>
+      <li><strong>EDDM BMEU $0.254:</strong> no official line item; use commercial Saturation Flat DDU $0.258–$0.259.</li>
+      <li><strong>Nonprofit flat</strong> per-piece 7/12 figures: approximate (~$0.18–$0.22); letter figures are exact.</li>
+      <li><strong>Postcard is $0.65</strong> — some blogs incorrectly show $0.64; official is $0.65.</li>
+    </ul>
+    <div class="note">Compiled July 1, 2026. July 12, 2026 rates are PRC-approved and final (Docket R2026-1 / Order 9584; Federal Register 2026-11003). On the compile date, the live usps.com and Notice 123 HTML pages still displayed pre-July rates; the July figures here come from the official downloadable Notice 123 price file corroborated by the Federal Register rule and the Postal Advocate comparison grid.</div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="card" id="sources">
+    <h2><span class="num">10</span> Sources</h2>
+    <h3 class="sub">USPS official</h3>
+    <ul class="tight src">
+      <li><a href="https://about.usps.com/newsroom/national-releases/2026/0409-usps-recommends-new-prices-for-july.htm">USPS Newsroom — new prices for July (4/9/26)</a></li>
+      <li><a href="https://about.usps.com/newsroom/national-releases/2026/0511-usps-recommends-competitive-price-changes-for-july-2026.htm">USPS Newsroom — competitive/shipping changes (5/11/26)</a></li>
+      <li><a href="https://pe.usps.com/text/dmm300/notice123.htm">Notice 123 — Price List</a> · <a href="https://pe.usps.com/PriceChange/Index">Price Change files</a> · <a href="https://faq.usps.com/s/article/2026-Postage-Price-Change">2026 Price Change FAQ</a></li>
+      <li>Domestic Mail Manual: <a href="https://pe.usps.com/text/dmm300/101.htm">101</a> · <a href="https://pe.usps.com/text/dmm300/201.htm">201</a> · <a href="https://pe.usps.com/text/dmm300/233.htm">233</a> · <a href="https://pe.usps.com/text/dmm300/243.htm">243</a> · <a href="https://pe.usps.com/text/dmm300/143.htm">143 (EDDM)</a> · <a href="https://pe.usps.com/text/dmm300/703.htm">703 (Nonprofit)</a> · <a href="https://pe.usps.com/text/dmm300/602.htm">602 (Address)</a></li>
+      <li>Quick Service Guides: <a href="https://pe.usps.com/text/qsg300/q201.htm">QSG 201</a> · <a href="https://pe.usps.com/text/qsg300/q201b.htm">QSG 201b (tabs)</a></li>
+      <li><a href="https://postalpro.usps.com/mailing/intelligent-mail-barcode">IMb</a> · <a href="https://postalpro.usps.com/shipping/impb">IMpb</a> · <a href="https://postalpro.usps.com/address-quality">Address Quality</a> · Business Mail 101 (<a href="https://pe.usps.com/businessmail101?ViewName=DestinationEntry">Destination Entry</a>, <a href="https://pe.usps.com/businessmail101?ViewName=NonprofitPrices">Nonprofit</a>)</li>
+      <li><a href="https://www.usps.com/business/every-door-direct-mail.htm">USPS EDDM</a> · <a href="https://eddm.usps.com/eddm">EDDM Online Tool</a> · <a href="https://pe.usps.com/text/pub417/welcome.htm">Publication 417</a></li>
+      <li>Forms: <a href="https://about.usps.com/forms/ps3615.pdf">PS 3615</a> · <a href="https://about.usps.com/forms/ps3624.pdf">PS 3624</a> · <a href="https://about.usps.com/forms/ps3587.pdf">PS 3587</a> · <a href="https://about.usps.com/forms/ps3602r.pdf">PS 3602-R</a></li>
+      <li><a href="https://www.federalregister.gov/documents/2026/06/02/2026-11003/new-mailing-standards-for-domestic-mailing-services-products">Federal Register 2026-11003 (final rule)</a></li>
+    </ul>
+    <h3 class="sub">Industry references (cross-check)</h3>
+    <ul class="tight src">
+      <li><a href="https://postaladvocate.com/wp-content/uploads/2026/04/July-2026-USPS-Rate-Change-Comparison-Grid.pdf">Postal Advocate — July 2026 Rate Comparison Grid</a></li>
+      <li><a href="https://savepostage.com/usps-rate-increase.html">savepostage.com</a> · <a href="https://www.pitneybowes.com/us/postal-information/usps-rate-change-overview.html">Pitney Bowes</a> · <a href="https://www.mailpro.org/post/usps-rate-changes-july-2026/">MPA / mailpro.org</a></li>
+      <li><a href="https://www.certifiedmaillabels.com/usps-postal-rates">certifiedmaillabels.com</a> · <a href="https://crst.net/direct-mail-tools/postage-rates">crst.net</a> · <a href="https://theletterpilot.com/guides/usps-signature-required">theletterpilot.com</a></li>
+      <li>Original upload: FP-USA 2026 Rate Change Cheat Sheet (<a href="https://www.fp-usa.com/rate-change">fp-usa.com/rate-change</a>)</li>
+    </ul>
+  </section>
+
+  <!-- SECTIONS-END -->
+</main>
+
+<footer>
+  <p><strong>USPS Print Shop Reference Database.</strong> Compiled July 1, 2026 for internal print-shop reference. Rates effective July 12, 2026 (PRC Docket R2026-1, Order 9584; Federal Register 2026-11003). USPS®, First-Class Mail®, Priority Mail®, Marketing Mail™, EDDM® and related marks are trademarks of the United States Postal Service; this reference is unofficial. Always confirm figures marked ⚠︎ against the current Notice 123 price list before quoting.</p>
+</footer>
+
+<script>
+(function(){
+  var search=document.getElementById('search');
+  var info=document.getElementById('searchInfo');
+  var clearBtn=document.getElementById('clearBtn');
+  var printBtn=document.getElementById('printBtn');
+  var sections=Array.prototype.slice.call(document.querySelectorAll('section.card'));
+
+  function clearMarks(root){
+    root.querySelectorAll('mark').forEach(function(m){
+      var t=document.createTextNode(m.textContent); m.parentNode.replaceChild(t,m);
+    });
+  }
+  function debounce(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms);};}
+
+  function run(){
+    var q=search.value.trim().toLowerCase();
+    var totalHits=0;
+    sections.forEach(function(sec){
+      if(!q){
+        sec.classList.remove('hidden');
+        sec.querySelectorAll('tbody tr, li, .kv, .note, .warn, p, h3, h4').forEach(function(el){el.classList.remove('hidden');});
+        var nh=sec.querySelector('.nohit'); if(nh) nh.remove();
+        return;
+      }
+      var secHit=0;
+      // Table rows
+      sec.querySelectorAll('tbody tr').forEach(function(tr){
+        var match=tr.textContent.toLowerCase().indexOf(q)>-1;
+        tr.classList.toggle('hidden',!match);
+        if(match) secHit++;
+      });
+      // List items
+      sec.querySelectorAll('li').forEach(function(li){
+        var match=li.textContent.toLowerCase().indexOf(q)>-1;
+        li.classList.toggle('hidden',!match);
+        if(match) secHit++;
+      });
+      // Definition grids, notes, paragraphs (block-level)
+      sec.querySelectorAll('.kv,.note,.warn').forEach(function(el){
+        var match=el.textContent.toLowerCase().indexOf(q)>-1;
+        el.classList.toggle('hidden',!match);
+        if(match) secHit++;
+      });
+      // Also: if the section heading matches, reveal the whole section
+      var headMatch = sec.querySelector('h2').textContent.toLowerCase().indexOf(q)>-1;
+      if(headMatch){
+        sec.classList.remove('hidden');
+        sec.querySelectorAll('tbody tr,li,.kv,.note,.warn').forEach(function(el){el.classList.remove('hidden');});
+        secHit=Math.max(secHit,1);
+      }
+      sec.classList.toggle('hidden',secHit===0);
+      totalHits+=secHit;
+    });
+    info.textContent = q ? (totalHits+' match'+(totalHits===1?'':'es')) : '';
+  }
+
+  search.addEventListener('input',debounce(run,120));
+  clearBtn.addEventListener('click',function(){search.value='';run();search.focus();});
+  printBtn.addEventListener('click',function(){window.print();});
+  // keyboard: press / to focus search
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}
+    if(e.key==='Escape'){search.value='';run();}
+  });
+})();
+</script>
+</body>
+</html>
